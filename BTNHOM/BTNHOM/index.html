@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore</title>
+
+    <!DOCTYPE html>
+
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<script>
+function openLogin() {
+    document.getElementById("loginModal")
+        .classList.remove("hidden");
+
+    document.getElementById("loginModal")
+        .classList.add("flex");
+}
+
+function closeLogin() {
+    document.getElementById("loginModal")
+        .classList.add("hidden");
+}
+
+function openRegister() {
+    document.getElementById("registerModal")
+        .classList.remove("hidden");
+
+    document.getElementById("registerModal")
+        .classList.add("flex");
+}
+
+function closeRegister() {
+    document.getElementById("registerModal")
+        .classList.add("hidden");
+}
+
+</script>
+
+<script>
+
+function showCategory(category, element) {
+
+    const products = document.querySelectorAll('.product');
+
+    products.forEach(product => {
+
+        if (product.classList.contains(category)) {
+            product.classList.remove('hidden');
+        } else {
+            product.classList.add('hidden');
+        }
+
+    });
+
+    document.querySelectorAll('.category-btn').forEach(btn => {
+
+        btn.classList.remove('bg-blue-500','text-white');
+        btn.classList.add('bg-white');
+
+    });
+
+    element.classList.remove('bg-white');
+    element.classList.add('bg-blue-500','text-white');
+}
+
+function showFeatured(element) {
+
+    document.querySelectorAll('.product').forEach(product => {
+
+        if(product.classList.contains('featured')){
+            product.classList.remove('hidden');
+        }
+        else{
+            product.classList.add('hidden');
+        }
+
+    });
+
+    document.querySelectorAll('.category-btn').forEach(btn => {
+
+        btn.classList.remove('bg-blue-500','text-white');
+        btn.classList.add('bg-white');
+
+    });
+
+    element.classList.remove('bg-white');
+    element.classList.add('bg-blue-500','text-white');
+}
+
+</script>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal"
+    class="fixed inset-0 bg-black/50 hidden justify-center items-center z-50">
+
+    <div class="bg-white w-full max-w-md rounded-xl shadow-xl p-8">
+
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold text-gray-800">
+                Login
+            </h2>
+
+            <button onclick="closeLogin()"
+                class="text-gray-500 hover:text-red-500 text-2xl">
+                &times;
+            </button>
+        </div>
+
+        <form class="space-y-4">
+
+            <div>
+                <label class="block mb-2 font-medium">
+                    Email
+                </label>
+
+                <input type="email"
+                    placeholder="Enter your email"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <div>
+                <label class="block mb-2 font-medium">
+                    Password
+                </label>
+
+                <input type="password"
+                    placeholder="Enter your password"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+
+            <button
+                class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- REGISTER MODAL -->
+<div id="registerModal"
+    class="fixed inset-0 bg-black/50 hidden justify-center items-center z-50">
+
+    <div class="bg-white w-full max-w-md rounded-xl shadow-xl p-8">
+
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-3xl font-bold text-gray-800">
+                Register
+            </h2>
+
+            <button onclick="closeRegister()"
+                class="text-gray-500 hover:text-red-500 text-2xl">
+                &times;
+            </button>
+        </div>
+
+        <form class="space-y-4">
+
+            <div>
+                <label class="block mb-2 font-medium">
+                    Full Name
+                </label>
+
+                <input type="text"
+                    placeholder="Enter your name"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+
+            <div>
+                <label class="block mb-2 font-medium">
+                    Email
+                </label>
+
+                <input type="email"
+                    placeholder="Enter your email"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+
+            <div>
+                <label class="block mb-2 font-medium">
+                    Password
+                </label>
+
+                <input type="password"
+                    placeholder="Enter password"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+
+            <div>
+                <label class="block mb-2 font-medium">
+                    Confirm Password
+                </label>
+
+                <input type="password"
+                    placeholder="Confirm password"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500">
+            </div>
+
+            <button
+                class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition">
+                Register
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<body class="bg-gray-100">
+
+<!-- NAVBAR -->
+<nav class="bg-blue-600 text-white shadow-lg">
+
+    <div class="w-full flex justify-between items-center px-12 py-4">
+
+        <h1 class="text-4xl font-bold">
+            TechStore
+        </h1>
+
+        <ul class="flex gap-8 text-lg">
+
+            <li>
+                <a href="#" class="hover:text-yellow-300 transition">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="#products" class="hover:text-yellow-300 transition">
+                    Products
+                </a>
+            </li>
+
+
+            <a href="#" onclick="openLogin()"
+                class="hover:text-yellow-300 transition duration-300">
+                Login
+            </a>
+
+            <a href="#" onclick="openRegister()"
+                class="hover:text-yellow-300 transition duration-300">
+                Register
+            </a>
+
+        </ul>
+
+    </div>
+
+</nav>
+
+
+
+<!-- HERO -->
+<section class="bg-gray-200 py-32">
+
+    <div class="text-center px-4">
+
+        <h2 class="text-6xl font-bold mb-6">
+            Best Technology For You
+        </h2>
+
+        <p class="text-2xl text-gray-700 mb-8">
+            Buy high quality technology products with affordable prices
+        </p>
+
+        <!-- Search -->
+        <div class="flex justify-center mb-8">
+
+            <div class="flex bg-white rounded-xl shadow-lg overflow-hidden w-full max-w-2xl">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search laptop, phone, keyboard..."
+                    class="flex-1 px-6 py-4 text-lg outline-none">
+
+                <button
+                    onclick="searchProduct()"
+                    class="bg-blue-500 text-white px-8 hover:bg-blue-700 transition">
+                    Search
+                </button>
+
+            </div>
+
+        </div>
+
+        <button
+            class="bg-blue-500 text-white px-8 py-4 rounded-lg text-lg hover:bg-blue-700 transition">
+            Shop Now
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+<section class="py-16">
+
+    <div class="max-w-7xl mx-auto px-8">
+
+        <h2 class="text-4xl font-bold text-center mb-10">
+            Categories
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+
+            <div onclick="showFeatured(this)"
+    class="category-btn bg-blue-500 text-white cursor-pointer p-8 rounded-xl shadow-md text-center font-semibold hover:scale-105 transition">
+    All
+</div>
+
+<div onclick="showCategory('laptop', this)"
+    class="category-btn cursor-pointer bg-white p-8 rounded-xl shadow-md text-center font-semibold hover:scale-105 transition">
+    Laptop
+</div>
+
+<div onclick="showCategory('phone', this)"
+    class="category-btn cursor-pointer bg-white p-8 rounded-xl shadow-md text-center font-semibold hover:scale-105 transition">
+    Phone
+</div>
+
+<div onclick="showCategory('keyboard', this)"
+    class="category-btn cursor-pointer bg-white p-8 rounded-xl shadow-md text-center font-semibold hover:scale-105 transition">
+    Keyboard
+</div>
+
+<div onclick="showCategory('mouse', this)"
+    class="category-btn cursor-pointer bg-white p-8 rounded-xl shadow-md text-center font-semibold hover:scale-105 transition">
+    Mouse
+</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- PRODUCTS -->
+<section id="products" class="bg-white py-20">
+
+    <div class="max-w-7xl mx-auto px-8">
+
+        <h2 class="text-4xl font-bold text-center mb-12">
+            Featured Products
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+            <!-- Product 1 -->
+            <div
+               class="product featured laptop bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+                <img src="./images/Laptop1.webp"
+                    alt="Dell Laptop"
+                    class="w-full h-50 object-cover rounded-xl mb-5">
+
+                <h3 class="text-2xl font-bold">
+                    Laptop Lenovo IdeaPad Slim 3
+                </h3>
+
+                <p class="text-gray-600 text-lg my-3">
+                   17.990.000đ
+                </p>
+
+                <button
+                    class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+                    Buy Now
+                </button>
+
+            </div>
+
+            <div class="product laptop hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/Laptop4.webp"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Laptop Lenovo Legion 7
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        80.290.000đ
+    </p>
+
+    <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        Buy Now
+    </button>
+
+</div>
+
+            <div class="product laptop hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/Laptop2.webp"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Laptop Dell 15
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        18.490.000đ
+    </p>
+
+    <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        Buy Now
+    </button>
+
+</div>
+
+<div class="product laptop hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/Laptop5.webp"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Laptop Dell 14
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        18.890.000đ
+    </p>
+
+    <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        Buy Now
+    </button>
+
+</div>
+
+<div class="product laptop hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/Laptop3.webp"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Laptop HP Omnibook 5 AI 
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        25.790.000đ
+    </p>
+
+    <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        Buy Now
+    </button>
+
+</div>
+
+<div class="product laptop hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/Laptop6.webp"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Laptop HP 15
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        22.490.000đ
+    </p>
+
+    <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        Buy Now
+    </button>
+
+</div>
+
+<div class="product laptop hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/Laptop7.webp"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Laptop Acer Aspire Lite 16
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        19.290.000đ
+    </p>
+
+    <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        Buy Now
+    </button>
+
+</div>
+
+<div class="product laptop hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/Laptop8.webp"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+       Laptop Acer Gaming Nitro Lite 16
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        26.190.000đ
+    </p>
+
+    <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        Buy Now
+    </button>
+
+</div>
+
+<div class="product laptop hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/Laptop9.webp"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+       Laptop ASUS TUF Gaming F16
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        27.890.000đ
+    </p>
+
+    <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        Buy Now
+    </button>
+
+</div>
+
+<div class="product laptop hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/Laptop10.webp"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+       Laptop ASUS Vivobook S14
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        
+19.990.000đ
+    </p>
+
+    <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        Buy Now
+    </button>
+
+</div>
+
+<div class="product laptop hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/Laptop11.webp"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+       MacBook Neo 13 inch A18 Pro 2026
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        
+15.990.000đ
+    </p>
+
+    <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        Buy Now
+    </button>
+
+</div>
+
+<div class="product laptop hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/Laptop12.webp"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+       MacBook Air M5 15 inch 2026
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        
+33.490.000đ
+    </p>
+
+    <button class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+        Buy Now
+    </button>
+
+</div>
+
+            <!-- Product 2 -->
+            <div
+              class="product featured phone bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+                <img src="./images/ip1.webp"
+                    alt="iPhone 17"
+                    class="w-full h-50 object-cover rounded-xl mb-5">
+
+                <h3 class="text-2xl font-bold">
+                    iPhone 17 Pro Max 256GB
+                </h3>
+
+                <p class="text-gray-600 text-lg my-3">
+                    36.990.000đ
+                </p>
+
+                <button
+                    class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+                    Buy Now
+                </button>
+
+            </div>
+
+            <div
+class="product phone hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/ip2.png"
+        alt="iPhone 16"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        iPhone 16 Pro Max 256GB
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        30.990.000đ
+    </p>
+
+    <button
+        class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+        Buy Now
+    </button>
+
+</div>
+
+            <div
+class="product phone hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/ip3.webp"
+        alt="Samsung"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Samsung Galaxy S26
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        21.490.000đ
+    </p>
+
+    <button
+        class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+        Buy Now
+    </button>
+
+</div>
+
+<div
+class="product phone hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/ip7.webp"
+        alt="Samsung"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Samsung Galaxy S24 Plus
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        16.490.000đ
+    </p>
+
+    <button
+        class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+        Buy Now
+    </button>
+
+</div>
+
+            <div
+class="product phone hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/ip4.webp"
+        alt="OPPO"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        OPPO Find X9s
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+       23.990.000đ
+    </p>
+
+    <button
+        class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+        Buy Now
+    </button>
+
+</div>
+
+            <div
+class="product phone hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/ip5.webp"
+        alt="Xiaomi"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Xiaomi Redmi Note 15 Pro
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+       8.790.000đ
+    </p>
+
+    <button
+        class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+        Buy Now
+    </button>
+
+</div>
+
+<div
+class="product phone hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/ip6.webp"
+        alt="OPPO"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Xiaomi 17T Pro 5G
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+       21.490.000đ
+    </p>
+
+    <button
+        class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+        Buy Now
+    </button>
+
+</div>
+            <!-- Product 3 -->
+            <div
+                class="product featured keyboard bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+                <img src="./images/bp1.webp"
+                    alt="Gaming Keyboard"
+                    class="w-full h-50 object-cover rounded-xl mb-5">
+
+                <h3 class="text-2xl font-bold">
+                    Bàn phím cơ không dây Aula F75
+                </h3>
+
+                <p class="text-gray-600 text-lg my-3">
+                    1.290.000đ
+                </p>
+
+                <button
+                    class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+                    Buy Now
+                </button>
+
+            </div>
+
+             <div
+class="product keyboard hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/bp2.webp"
+        alt="Gaming Keyboard"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Bàn phím cơ không dây FL-Esports
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        1.490.000đ
+    </p>
+
+    <button
+        class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+        Buy Now
+    </button>
+
+</div>
+
+             <div
+class="product keyboard hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/bp3.webp"
+        alt="Gaming Keyboard"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Bàn phím cơ E-Dra
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        750.000đ
+    </p>
+
+    <button
+        class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+        Buy Now
+    </button>
+
+</div>
+
+<div
+class="product keyboard hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/bp4.webp"
+        alt="Gaming Keyboard"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Bàn phím cơ Rapoo GK500
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        549.000đ
+    </p>
+
+    <button
+        class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+        Buy Now
+    </button>
+
+</div>
+
+
+            <!-- Product 4 -->
+            <div
+                class="product featured mouse bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+                <img src="./images/c2.webp"
+                    alt="Gaming Mouse"
+                    class="w-full h-50 object-cover rounded-xl mb-5">
+
+                <h3 class="text-2xl font-bold">
+                    Chuột có dây Logitech B100
+                </h3>
+
+                <p class="text-gray-600 text-lg my-3">
+                    85.000đ
+                </p>
+
+                <button
+                    class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+                    Buy Now
+                </button>
+
+            </div>
+
+            <div
+class="product mouse hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/c1.webp"
+        alt="Logitech G502"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Chuột Gaming có dây Asus TUF M3 Gen 2
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        410.000đ
+    </p>
+
+    <button
+        class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+        Buy Now
+    </button>
+
+</div>
+
+           <div
+class="product mouse hidden bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+
+    <img src="./images/c3.webp"
+        alt="Logitech G502"
+        class="w-full h-50 object-cover rounded-xl mb-5">
+
+    <h3 class="text-2xl font-bold">
+        Chuột không dây Logitech MX Anywhere 3S
+    </h3>
+
+    <p class="text-gray-600 text-lg my-3">
+        1.550.000đ
+    </p>
+
+    <button
+        class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+        Buy Now
+    </button>
+
+</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- SALE -->
+<section class="bg-red-500 py-20">
+
+    <div class="max-w-7xl mx-auto px-8">
+
+        <h2 class="text-5xl font-bold text-white text-center mb-4">
+            Big Sale 50% Off
+        </h2>
+
+        <p class="text-xl text-white text-center mb-12">
+            Limited offer for this month
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Sale Product 1 -->
+            <div class="bg-white rounded-xl p-6 text-center shadow-lg relative">
+
+    <!-- Badge giảm giá -->
+    <span
+        class="absolute top-3 left-3 bg-red-600 text-white text-sm font-bold px-3 py-1 rounded-lg">
+        -10%
+    </span>
+
+    <img src="./images/ip1.webp"
+        class="w-40 h-52 mx-auto object-contain mb-4">
+
+    <h3 class="text-xl font-bold text-black">
+        iPhone 17 Pro Max
+    </h3>
+
+    <p class="text-gray-500 line-through">
+        30.990.000đ
+    </p>
+
+    <p class="text-red-500 font-bold text-2xl">
+        27.891.000đ
+    </p>
+
+</div>
+
+            <!-- Sale Product 2 -->
+           <div class="bg-white rounded-xl p-6 text-center shadow-lg relative">
+
+    <!-- Badge giảm giá -->
+    <span
+        class="absolute top-3 left-3 bg-red-600 text-white text-sm font-bold px-3 py-1 rounded-lg">
+        -20%
+    </span>
+
+    <img src="./images/Laptop1.webp"
+        class="w-40 h-52 mx-auto object-contain mb-4">
+
+    <h3 class="text-xl font-bold text-black">
+        Lenovo IdeaPad Slim 3
+    </h3>
+
+    <p class="text-gray-500 line-through">
+        17.990.000đ
+    </p>
+
+    <p class="text-red-500 font-bold text-2xl">
+        14.392.000đ
+    </p>
+
+</div>
+
+            <!-- Sale Product 3 -->
+            <div class="bg-white rounded-xl p-6 text-center shadow-lg relative">
+
+    <!-- Badge giảm giá -->
+    <span
+        class="absolute top-3 left-3 bg-red-600 text-white text-sm font-bold px-3 py-1 rounded-lg">
+        -50%
+    </span>
+
+    <img src="./images/bp1.webp"
+        class="w-40 h-52 mx-auto object-contain mb-4">
+
+    <h3 class="text-xl font-bold text-black">
+        Aula F75
+    </h3>
+
+    <p class="text-gray-500 line-through">
+        1.290.000đ
+    </p>
+
+    <p class="text-red-500 font-bold text-2xl">
+        645.000đ
+    </p>
+
+</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-black text-white text-center py-6">
+
+    <p class="text-lg">
+        TechStore © 2026
+    </p>
+
+    <p class="mt-2">
+        Email: techstore@gmail.com
+    </p>
+
+</footer>
+```
+
+</body>
+
+</html>
